@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="SinavTakvimi.UI.Ekranlar.AdminGiris"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Admin Girişi" Height="360" Width="460"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Admin Girişi"
+               FontSize="22" FontWeight="Bold"
+               Foreground="{DynamicResource PrimaryHueMidBrush}"
+               HorizontalAlignment="Center" Margin="0,0,0,12"/>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center">
+            <TextBox x:Name="txtEposta"
+               Height="38"
+               materialDesign:HintAssist.Hint="E-posta"/>
+            <PasswordBox x:Name="txtParola"
+                   Height="38" Margin="0,8,0,0"
+                   materialDesign:HintAssist.Hint="Şifre"/>
+            <Button Content="Giriş" Height="40" Margin="0,12,0,0"
+              Style="{DynamicResource MaterialDesignContainedButton}"
+              Click="Giris_Click"/>
+            <TextBlock x:Name="lblHata"
+                 Foreground="Tomato" Margin="0,8,0,0"
+                 TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Button Grid.Row="2" Content="← Geri"
+            Style="{DynamicResource MaterialDesignFlatButton}"
+            Click="Geri_Click" HorizontalAlignment="Left"/>
+    </Grid>
+</Window>

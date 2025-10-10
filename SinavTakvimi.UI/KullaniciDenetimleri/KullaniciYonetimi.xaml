@@ -1,0 +1,89 @@
+﻿<!-- =========================================
+📄 SinavTakvimi.UI/KullaniciDenetimleri/KullaniciYonetimi.xaml
+(MaterialDesign yüklü; .NET 4.8 uyumlu XAML)
+========================================= -->
+<UserControl x:Class="SinavTakvimi.UI.KullaniciDenetimleri.KullaniciYonetimi"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="{DynamicResource MaterialDesignPaper}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Arama / Filtre -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBox x:Name="txtAra" Width="240" Height="36"
+                     materialDesign:HintAssist.Hint="Ad/Email ara"/>
+            <Button Content="Ara" Height="36" Margin="8,0,0,0"
+                    Style="{DynamicResource MaterialDesignContainedButton}"
+                    Click="Ara_Click"/>
+            <Button Content="Yenile" Height="36" Margin="8,0,0,0"
+                    Style="{DynamicResource MaterialDesignOutlinedButton}"
+                    Click="Yenile_Click"/>
+        </StackPanel>
+
+        <!-- Liste -->
+        <DataGrid x:Name="grid"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  Margin="0,0,0,8">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"      Binding="{Binding KullaniciID}" Width="60"/>
+                <DataGridTextColumn Header="Ad Soyad" Binding="{Binding AdSoyad}"    Width="*"/>
+                <DataGridTextColumn Header="E-posta"  Binding="{Binding Email}"      Width="220"/>
+                <DataGridTextColumn Header="Rol"      Binding="{Binding RolAdi}"     Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Form -->
+        <Border Grid.Row="2" Padding="8" BorderThickness="1" BorderBrush="#DDD" CornerRadius="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Margin="0,0,8,0">
+                    <TextBox x:Name="txtAdSoyad" Height="36"
+                             materialDesign:HintAssist.Hint="Ad Soyad"/>
+                    <TextBox x:Name="txtEmail" Height="36" Margin="0,8,0,0"
+                             materialDesign:HintAssist.Hint="E-posta"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                    <PasswordBox x:Name="txtSifre" Height="36"/>
+                    <TextBox x:Name="txtBolumID" Height="36" Margin="0,8,0,0"
+                             materialDesign:HintAssist.Hint="BölümID (opsiyonel)"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                    <ComboBox x:Name="cmbRol" Height="36"
+                              DisplayMemberPath="RolAdi"
+                              SelectedValuePath="RolID"
+                              materialDesign:HintAssist.Hint="Rol"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Ekle"  Margin="0,0,8,0"
+                            Style="{DynamicResource MaterialDesignContainedButton}"
+                            Click="Ekle_Click"/>
+                    <Button Content="Güncelle" Margin="0,0,8,0"
+                            Style="{DynamicResource MaterialDesignOutlinedButton}"
+                            Click="Guncelle_Click"/>
+                    <Button Content="Sil"
+                            Style="{DynamicResource MaterialDesignFlatButton}"
+                            Click="Sil_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

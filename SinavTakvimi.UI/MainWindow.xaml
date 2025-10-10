@@ -1,0 +1,42 @@
+﻿<Window x:Class="SinavTakvimi.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Sınav Takvimi - Giriş"
+        Height="420" Width="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignPaper}">
+
+    <Grid Margin="30">
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Width="300">
+
+            <TextBlock Text="Sınav Takvimi Giriş"
+                       FontSize="26"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryHueMidBrush}"
+                       TextAlignment="Center"
+                       Margin="0,0,0,20"/>
+
+            <!-- Admin Girişi -->
+            <Button Content="👤 Admin Girişi"
+                    Style="{DynamicResource MaterialDesignContainedButton}"
+                    Background="{DynamicResource PrimaryHueMidBrush}"
+                    Foreground="White"
+                    Height="45"
+                    Margin="0,0,0,10"
+                    FontWeight="Bold"
+                    Click="AdminButton_Click"/>
+
+            <!-- Koordinatör Girişi -->
+            <Button Content="🎓 Bölüm Koordinatörü Girişi"
+                    Style="{DynamicResource MaterialDesignContainedButton}"
+                    Background="{DynamicResource PrimaryHueMidBrush}"
+                    Foreground="White"
+                    Height="45"
+                    FontWeight="Bold"
+                    Click="KoordinatorButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
